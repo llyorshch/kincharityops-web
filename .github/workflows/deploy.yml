@@ -71,3 +71,26 @@ jobs:
             curl -sS -H "Authorization: Bearer $CF_TOKEN" "$api/$domain" \
               | jq -r '"\(.result.name): status=\(.result.status) validation=\(.result.validation_data.status // "-") verification=\(.result.verification_data.status // "-") \(.result.verification_data.error_message // "")"'
           done
+
+      - name: Ensure DNS records
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ZONE_NAME: kincharityops.org
+        run: |
+          auth=(-H "Authorization: Bearer $CF_TOKEN")
+          zone="$(curl -sS "${auth[@]}" "https://api.cloudflare.com/client/v4/zones?name=$ZONE_NAME" | jq -r '.result[0].id // empty')"
+          if [[ -z "$zone" ]]; then
+            echo "::warning::The API token cannot read the $ZONE_NAME zone (needs Zone › DNS › Edit). Create the DNS records by hand: CNAME @ and www → $PAGES_PROJECT.pages.dev (proxied)."
+            exit 0
+          fi
+          for domain in $DOMAINS; do
+            count="$(curl -sS "${auth[@]}" "https://api.cloudflare.com/client/v4/zones/$zone/dns_records?name=$domain" | jq '.result | length')"
+            if [[ "$count" == "0" ]]; then
+              echo "Creating CNAME $domain → $PAGES_PROJECT.pages.dev"
+              curl -sS -X POST "${auth[@]}" -H "Content-Type: application/json" \
+                --data "{\"type\":\"CNAME\",\"name\":\"$domain\",\"content\":\"$PAGES_PROJECT.pages.dev\",\"proxied\":true,\"ttl\":1}" \
+                "https://api.cloudflare.com/client/v4/zones/$zone/dns_records" | jq '{success, errors}'
+            else
+              echo "$domain already has $count DNS record(s); left unchanged."
+            fi
+          done
