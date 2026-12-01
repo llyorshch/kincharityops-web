@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro'
+import Landing from '../../components/Landing.astro'
+import { DICTIONARIES } from '../../i18n'
+
+const t = DICTIONARIES.es
+---
+
+<Base t={t} locale="es">
+  <Landing t={t} locale="es" />
+</Base>

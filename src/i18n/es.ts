@@ -1,0 +1,141 @@
+import type { Dictionary } from './types'
+
+export const es: Dictionary = {
+  lang: 'es',
+  ogLocale: 'es_ES',
+  meta: {
+    title: 'Kin Charity Ops: gestión de código abierto para asociaciones de familias',
+    description:
+      'Contactos, asociados y familias, cuotas, atenciones e informes en una sola aplicación segura y multilingüe. De código abierto, pensada para el RGPD y con la imagen de tu asociación.',
+  },
+  skip: 'Ir al contenido',
+  nav: {
+    features: 'Funciones',
+    video: 'Vídeo',
+    screens: 'Capturas',
+    privacy: 'Privacidad',
+    openSource: 'Código abierto',
+    faq: 'Preguntas',
+    demo: 'Probar la demo',
+  },
+  langLabel: 'Idioma',
+  hero: {
+    eyebrow: 'Código abierto · Hecha para asociaciones de familias',
+    title: 'El trabajo diario de tu asociación, en un solo lugar',
+    lead: 'Kin Charity Ops ayuda a las entidades que acompañan a familias a saber quién ha pedido ayuda, quiénes son sus asociados, quién está al día con la cuota y qué ha hecho el equipo por cada familia. Sin hojas de cálculo repartidas por varios ordenadores.',
+    ctaDemo: 'Probar la demo',
+    ctaVideo: 'Ver el recorrido de 2 minutos',
+    note: 'La demo usa datos ficticios y se reinicia cada noche.',
+  },
+  video: {
+    title: 'Un recorrido de dos minutos',
+    text: 'Del primer contacto con una familia a la memoria anual: así encaja la aplicación en el trabajo diario de una asociación.',
+    caption: 'Presentación de Kin Charity Ops (interfaz y rótulos en español, 1:54, sin audio).',
+    fallback: 'Tu navegador no puede reproducir este vídeo. Puedes descargarlo:',
+  },
+  audience: {
+    title: 'Para equipos pequeños que hacen un trabajo importante',
+    text: 'Asociaciones de familias, grupos de apoyo a familias, AMPA y otras entidades que cuidan de familias comparten las mismas necesidades:',
+    points: [
+      'Responder a cada familia que contacta y saber quién espera respuesta.',
+      'Tener al día las familias asociadas, sus hijos e hijas y sus cuotas.',
+      'Registrar la ayuda prestada, derivar a otros servicios y demostrar el impacto en los informes.',
+      'Proteger información muy sensible y cumplir la normativa de protección de datos.',
+    ],
+  },
+  features: {
+    title: 'Todo lo que el equipo necesita, nada que no',
+    lead: 'Diseñada junto al personal de una asociación real, para personas que no son especialistas en informática.',
+    items: [
+      { title: 'Contactos y solicitudes', text: 'Familias que piden información o quieren asociarse, con su estado de seguimiento, el canal y la conversión en asociado con un clic.' },
+      { title: 'Asociados y familias', text: 'Cada familia asociada con su estado, sus miembros (hijos e hijas por año de nacimiento), zonas especiales y los consentimientos que ha dado.' },
+      { title: 'Cuotas', text: 'Pagos y renovaciones, quién está al día y quién no, exenciones y recordatorios por correo. Solo quien tiene el permiso de contabilidad puede modificarlas.' },
+      { title: 'Atenciones', text: 'Cada actuación con una familia, asociada o no, con etiquetas, canal y derivaciones a otras entidades.' },
+      { title: 'Base de conocimiento', text: 'Entidades colaboradoras, servicios públicos y contactos útiles, con búsqueda por tipo y zona.' },
+      { title: 'Informes', text: 'Cifras para la memoria anual, auditorías y subvenciones, con gráficos y exportación CSV. Nunca con datos personales.' },
+      { title: 'Detección de duplicados', text: 'Avisa cuando una familia se registra dos veces (mismo documento, correo, teléfono o un nombre muy parecido) y fusiona los registros con seguridad.' },
+      { title: 'Tres idiomas', text: 'Español, valenciano e inglés. Cada persona elige el suyo; los catálogos y los correos también se traducen.' },
+      { title: 'Tu propia imagen', text: 'Cada asociación tiene su instancia con su nombre, logotipo y colores. Solo un discreto «Powered by Kin Charity Ops» en el pie.' },
+    ],
+  },
+  screens: {
+    title: 'Un vistazo por dentro',
+    lead: 'Capturas de la demo pública. Todos los nombres y datos son ficticios.',
+    items: [
+      { key: 'dashboard', title: 'Panel', text: 'Lo que necesita atención hoy, área por área.', alt: 'Panel con contadores de contactos, asociados, cuotas, atenciones y base de conocimiento' },
+      { key: 'fees', title: 'Cuotas', text: 'Quién está al día, a quién enviar un recordatorio y los ingresos de cada mes.', alt: 'Página de cuotas con contadores de estado, un gráfico de ingresos y la lista de asociados' },
+      { key: 'reports', title: 'Informes', text: 'Cifras de actividad listas para la memoria anual y las subvenciones.', alt: 'Página de informes con atenciones por mes y desgloses por etiqueta e información facilitada' },
+      { key: 'duplicates', title: 'Posibles duplicados', text: 'Familias registradas dos veces, listas para fusionar o descartar.', alt: 'Página de posibles duplicados que compara parejas de fichas de asociados' },
+    ],
+  },
+  privacy: {
+    title: 'Privacidad desde el diseño',
+    lead: 'Las asociaciones que acompañan a familias manejan información muy sensible. Kin Charity Ops se ha construido pensando en el Reglamento General de Protección de Datos desde el primer día.',
+    items: [
+      { title: 'Niveles de acceso aplicados en la base de datos', text: 'Niveles general, restringido y administrador, más un permiso de contabilidad. Las reglas las aplica la seguridad por filas de PostgreSQL, no solo la pantalla.' },
+      { title: 'Datos sensibles por separado', text: 'Documentos de identidad, necesidades de cuidado y notas confidenciales están en tablas aparte que solo puede leer el nivel restringido.' },
+      { title: 'Registro de auditoría completo', text: 'Cada cambio queda registrado con quién lo hizo y cuándo, y se anonimiza cuando se suprimen los datos de una persona.' },
+      { title: 'Derechos de las personas', text: 'Exporta todos los datos de una persona, suprímelos y lleva un registro de solicitudes con su plazo de un mes.' },
+      { title: 'Política de conservación', text: 'Plazos configurables para borrar contactos antiguos y anonimizar antiguos asociados, conservando los pagos para la contabilidad.' },
+      { title: 'Solo altas aprobadas', text: 'Las cuentas nuevas no ven nada hasta que un administrador las aprueba. Acceso con correo, Google o Microsoft, limitado a vuestros dominios si queréis.' },
+    ],
+  },
+  how: {
+    title: 'Cómo funciona',
+    lead: 'Una instancia por asociación: el mismo código abierto, una base de datos propia y la imagen de cada asociación.',
+    steps: [
+      { title: 'Tu propia instancia', text: 'Cada asociación tiene su base de datos y su dirección web. Ningún dato se comparte entre asociaciones.' },
+      { title: 'Alojada donde decidáis', text: 'Supabase Cloud en una región de la UE más cualquier alojamiento web estático (como Cloudflare Pages), o todo en vuestros servidores con Supabase autoalojado.' },
+      { title: 'Adaptada a vuestra forma de trabajar', text: 'Etiquetas, zonas, zonas especiales, organismos de derivación, importe y duración de la cuota, política de privacidad y plazos de conservación son configurables.' },
+    ],
+    costTitle: 'Costes de funcionamiento bajos',
+    costText: 'La aplicación web es un sitio estático que se puede alojar gratis. La base de datos funciona en Supabase: unos 22 € al mes con su plan Pro para una instancia en producción con hasta 10 personas trabajando a la vez, o gratis en un servidor propio.',
+  },
+  openSource: {
+    title: 'Código abierto, para siempre',
+    text: 'Kin Charity Ops es software libre con licencia GNU Affero General Public License v3. Puedes usarlo, estudiarlo, adaptarlo y compartirlo. Las mejoras que se hacen para una asociación pueden servir a todas.',
+    ctaCode: 'Ver el código en GitHub',
+    ctaIssues: 'Proponer una mejora',
+    license: 'Licencia AGPL-3.0',
+  },
+  roadmap: {
+    title: 'Lo próximo',
+    lead: 'La aplicación está en desarrollo activo. Lo siguiente en la lista:',
+    items: [
+      'Carnet digital de asociado para Google Wallet y Apple Wallet.',
+      'Formulario web público para que las familias pidan información o se asocien.',
+      'Importación de las hojas de cálculo existentes, con detección de duplicados.',
+      'Más pruebas automáticas y una revisión de la versión móvil.',
+    ],
+  },
+  faq: {
+    title: 'Preguntas frecuentes',
+    items: [
+      { q: '¿Es gratis?', a: 'El software es libre y gratuito. Los únicos costes son los del alojamiento que elijáis; con Supabase Cloud, unos 22 € al mes por una instancia en producción.' },
+      { q: '¿Dónde se guardan los datos?', a: 'En la base de datos de vuestra propia instancia. Con Supabase Cloud se elige una región de la UE; los proveedores son empresas de EE. UU., así que conviene que vuestro equipo legal revise sus contratos de encargo del tratamiento. También podéis alojarlo todo vosotros.' },
+      { q: '¿Hace falta un departamento de informática?', a: 'Para el uso diario, no: la aplicación está pensada para el personal de la asociación e incluye un tour guiado. Poner en marcha una instancia requiere, una sola vez, a alguien con conocimientos técnicos básicos.' },
+      { q: '¿Podemos probarla con nuestros datos reales?', a: 'En la demo pública, no: es compartida, solo usa datos ficticios y se reinicia cada noche. Para trabajar con datos reales, montad vuestra propia instancia y revisad antes los pasos de protección de datos.' },
+      { q: '¿Se puede adaptar a nuestra asociación?', a: 'Sí. La imagen, los catálogos y los ajustes se configuran sin tocar el código, y el propio código está abierto a cambios y contribuciones.' },
+    ],
+  },
+  final: {
+    title: 'Pruébala ahora',
+    text: 'Explora la demo con datos ficticios. Entra como administrador:',
+    ctaDemo: 'Abrir la demo',
+    credentials: 'Acceso a la demo',
+    user: 'Usuario',
+    password: 'Contraseña',
+  },
+  footer: {
+    tagline: 'Gestión de código abierto para asociaciones sin ánimo de lucro orientadas a familias.',
+    code: 'Código fuente',
+    demo: 'Demo',
+    license: 'Licencia AGPL-3.0',
+    data: 'Esta web no usa cookies ni seguimiento.',
+  },
+  notFound: {
+    title: 'Página no encontrada',
+    text: 'La página que buscas no existe o ha cambiado de dirección.',
+    back: 'Volver a la página principal',
+  },
+}

@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import { DICTIONARIES, LOCALES } from '../i18n'
+
+const t = DICTIONARIES.en
+---
+
+<Base t={t} locale="en" title={`${t.notFound.title} · Kin Charity Ops`} noindex>
+  <Header t={t} locale="en" />
+  <main id="main" class="not-found">
+    <div class="wrap narrow">
+      {
+        LOCALES.map((l) => {
+          const d = DICTIONARIES[l.code]
+          return (
+            <section lang={l.hreflang}>
+              <h1>{d.notFound.title}</h1>
+              <p>{d.notFound.text}</p>
+              <p><a class="btn btn-ghost" href={l.path}>{d.notFound.back}</a></p>
+            </section>
+          )
+        })
+      }
+    </div>
+  </main>
+  <Footer t={t} />
+</Base>

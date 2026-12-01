@@ -1,0 +1,141 @@
+import type { Dictionary } from './types'
+
+export const ca: Dictionary = {
+  lang: 'ca-ES-valencia',
+  ogLocale: 'ca_ES',
+  meta: {
+    title: 'Kin Charity Ops: gestió de codi obert per a associacions de famílies',
+    description:
+      'Contactes, associats i famílies, quotes, atencions i informes en una sola aplicació segura i multilingüe. De codi obert, pensada per al RGPD i amb la imatge de la vostra associació.',
+  },
+  skip: 'Ves al contingut',
+  nav: {
+    features: 'Funcions',
+    video: 'Vídeo',
+    screens: 'Captures',
+    privacy: 'Privacitat',
+    openSource: 'Codi obert',
+    faq: 'Preguntes',
+    demo: 'Prova la demo',
+  },
+  langLabel: 'Idioma',
+  hero: {
+    eyebrow: 'Codi obert · Feta per a associacions de famílies',
+    title: 'El treball diari de la vostra associació, en un sol lloc',
+    lead: 'Kin Charity Ops ajuda les entitats que acompanyen famílies a saber qui ha demanat ajuda, quins són els seus associats, qui està al corrent de la quota i què ha fet l’equip per cada família. Sense fulls de càlcul repartits per diversos ordinadors.',
+    ctaDemo: 'Prova la demo',
+    ctaVideo: 'Mira el recorregut de 2 minuts',
+    note: 'La demo utilitza dades fictícies i es reinicia cada nit.',
+  },
+  video: {
+    title: 'Un recorregut de dos minuts',
+    text: 'Del primer contacte amb una família a la memòria anual: així encaixa l’aplicació en el treball diari d’una associació.',
+    caption: 'Presentació de Kin Charity Ops (interfície i rètols en castellà, 1:54, sense àudio).',
+    fallback: 'El vostre navegador no pot reproduir aquest vídeo. Podeu descarregar-lo:',
+  },
+  audience: {
+    title: 'Per a equips menuts que fan un treball important',
+    text: 'Associacions de famílies, grups de suport a famílies, AMPA i altres entitats que cuiden de famílies comparteixen les mateixes necessitats:',
+    points: [
+      'Respondre cada família que contacta i saber qui espera resposta.',
+      'Tindre al dia les famílies associades, els seus fills i filles i les quotes.',
+      'Registrar l’ajuda prestada, derivar a altres serveis i demostrar l’impacte en els informes.',
+      'Protegir informació molt sensible i complir la normativa de protecció de dades.',
+    ],
+  },
+  features: {
+    title: 'Tot el que l’equip necessita, res que no',
+    lead: 'Dissenyada amb el personal d’una associació real, per a persones que no són especialistes en informàtica.',
+    items: [
+      { title: 'Contactes i sol·licituds', text: 'Famílies que demanen informació o volen associar-se, amb l’estat de seguiment, el canal i la conversió en associat amb un clic.' },
+      { title: 'Associats i famílies', text: 'Cada família associada amb el seu estat, els seus membres (fills i filles per any de naixement), zones especials i els consentiments que ha donat.' },
+      { title: 'Quotes', text: 'Pagaments i renovacions, qui està al corrent i qui no, exempcions i recordatoris per correu. Només qui té el permís de comptabilitat pot modificar-les.' },
+      { title: 'Atencions', text: 'Cada actuació amb una família, associada o no, amb etiquetes, canal i derivacions a altres entitats.' },
+      { title: 'Base de coneixement', text: 'Entitats col·laboradores, serveis públics i contactes útils, amb cerca per tipus i zona.' },
+      { title: 'Informes', text: 'Xifres per a la memòria anual, auditories i subvencions, amb gràfics i exportació CSV. Mai amb dades personals.' },
+      { title: 'Detecció de duplicats', text: 'Avisa quan una família es registra dues vegades (mateix document, correu, telèfon o un nom molt semblant) i fusiona els registres amb seguretat.' },
+      { title: 'Tres idiomes', text: 'Valencià, castellà i anglés. Cada persona tria el seu; els catàlegs i els correus també es tradueixen.' },
+      { title: 'La vostra pròpia imatge', text: 'Cada associació té la seua instància amb el seu nom, logotip i colors. Només un discret «Powered by Kin Charity Ops» al peu.' },
+    ],
+  },
+  screens: {
+    title: 'Una ullada per dins',
+    lead: 'Captures de la demo pública. Tots els noms i les dades són fictius.',
+    items: [
+      { key: 'dashboard', title: 'Tauler', text: 'El que necessita atenció hui, àrea per àrea.', alt: 'Tauler amb comptadors de contactes, associats, quotes, atencions i base de coneixement' },
+      { key: 'fees', title: 'Quotes', text: 'Qui està al corrent, a qui cal enviar un recordatori i els ingressos de cada mes.', alt: 'Pàgina de quotes amb comptadors d’estat, un gràfic d’ingressos i la llista d’associats' },
+      { key: 'reports', title: 'Informes', text: 'Xifres d’activitat a punt per a la memòria anual i les subvencions.', alt: 'Pàgina d’informes amb atencions per mes i desglossaments per etiqueta i informació facilitada' },
+      { key: 'duplicates', title: 'Possibles duplicats', text: 'Famílies registrades dues vegades, a punt per a fusionar o descartar.', alt: 'Pàgina de possibles duplicats que compara parelles de fitxes d’associats' },
+    ],
+  },
+  privacy: {
+    title: 'Privacitat des del disseny',
+    lead: 'Les associacions que acompanyen famílies gestionen informació molt sensible. Kin Charity Ops s’ha construït pensant en el Reglament general de protecció de dades des del primer dia.',
+    items: [
+      { title: 'Nivells d’accés aplicats en la base de dades', text: 'Nivells general, restringit i administrador, més un permís de comptabilitat. Les regles les aplica la seguretat per files de PostgreSQL, no només la pantalla.' },
+      { title: 'Dades sensibles per separat', text: 'Documents d’identitat, necessitats de cura i notes confidencials estan en taules a banda que només pot llegir el nivell restringit.' },
+      { title: 'Registre d’auditoria complet', text: 'Cada canvi queda registrat amb qui el va fer i quan, i s’anonimitza quan se suprimeixen les dades d’una persona.' },
+      { title: 'Drets de les persones', text: 'Exporteu totes les dades d’una persona, suprimiu-les i porteu un registre de sol·licituds amb el termini d’un mes.' },
+      { title: 'Política de conservació', text: 'Terminis configurables per a esborrar contactes antics i anonimitzar antics associats, conservant els pagaments per a la comptabilitat.' },
+      { title: 'Només altes aprovades', text: 'Els comptes nous no veuen res fins que un administrador els aprova. Accés amb correu, Google o Microsoft, limitat als vostres dominis si voleu.' },
+    ],
+  },
+  how: {
+    title: 'Com funciona',
+    lead: 'Una instància per associació: el mateix codi obert, una base de dades pròpia i la imatge de cada associació.',
+    steps: [
+      { title: 'La vostra pròpia instància', text: 'Cada associació té la seua base de dades i la seua adreça web. Cap dada es comparteix entre associacions.' },
+      { title: 'Allotjada on decidiu', text: 'Supabase Cloud en una regió de la UE més qualsevol allotjament web estàtic (com Cloudflare Pages), o tot en els vostres servidors amb Supabase autoallotjat.' },
+      { title: 'Adaptada a la vostra manera de treballar', text: 'Etiquetes, zones, zones especials, organismes de derivació, import i durada de la quota, política de privacitat i terminis de conservació són configurables.' },
+    ],
+    costTitle: 'Costos de funcionament baixos',
+    costText: 'L’aplicació web és un lloc estàtic que es pot allotjar de franc. La base de dades funciona en Supabase: uns 22 € al mes amb el pla Pro per a una instància en producció amb fins a 10 persones treballant alhora, o de franc en un servidor propi.',
+  },
+  openSource: {
+    title: 'Codi obert, per sempre',
+    text: 'Kin Charity Ops és programari lliure amb llicència GNU Affero General Public License v3. Podeu usar-lo, estudiar-lo, adaptar-lo i compartir-lo. Les millores que es fan per a una associació poden servir a totes.',
+    ctaCode: 'Mira el codi en GitHub',
+    ctaIssues: 'Proposa una millora',
+    license: 'Llicència AGPL-3.0',
+  },
+  roadmap: {
+    title: 'El pròxim',
+    lead: 'L’aplicació està en desenvolupament actiu. El següent de la llista:',
+    items: [
+      'Carnet digital d’associat per a Google Wallet i Apple Wallet.',
+      'Formulari web públic perquè les famílies demanen informació o s’associen.',
+      'Importació dels fulls de càlcul existents, amb detecció de duplicats.',
+      'Més proves automàtiques i una revisió de la versió mòbil.',
+    ],
+  },
+  faq: {
+    title: 'Preguntes freqüents',
+    items: [
+      { q: 'És gratuïta?', a: 'El programari és lliure i gratuït. Els únics costos són els de l’allotjament que trieu; amb Supabase Cloud, uns 22 € al mes per una instància en producció.' },
+      { q: 'On es guarden les dades?', a: 'En la base de dades de la vostra pròpia instància. Amb Supabase Cloud es tria una regió de la UE; els proveïdors són empreses dels EUA, així que convé que el vostre equip legal revise els contractes d’encàrrec del tractament. També podeu allotjar-ho tot vosaltres.' },
+      { q: 'Cal un departament d’informàtica?', a: 'Per a l’ús diari, no: l’aplicació està pensada per al personal de l’associació i inclou un recorregut guiat. Posar en marxa una instància requereix, una sola vegada, algú amb coneixements tècnics bàsics.' },
+      { q: 'La podem provar amb les nostres dades reals?', a: 'En la demo pública, no: és compartida, només utilitza dades fictícies i es reinicia cada nit. Per a treballar amb dades reals, munteu la vostra pròpia instància i reviseu abans els passos de protecció de dades.' },
+      { q: 'Es pot adaptar a la nostra associació?', a: 'Sí. La imatge, els catàlegs i els ajustos es configuren sense tocar el codi, i el mateix codi està obert a canvis i contribucions.' },
+    ],
+  },
+  final: {
+    title: 'Proveu-la ara',
+    text: 'Exploreu la demo amb dades fictícies. Entreu com a administrador:',
+    ctaDemo: 'Obri la demo',
+    credentials: 'Accés a la demo',
+    user: 'Usuari',
+    password: 'Contrasenya',
+  },
+  footer: {
+    tagline: 'Gestió de codi obert per a associacions sense ànim de lucre orientades a famílies.',
+    code: 'Codi font',
+    demo: 'Demo',
+    license: 'Llicència AGPL-3.0',
+    data: 'Aquest web no utilitza galetes ni seguiment.',
+  },
+  notFound: {
+    title: 'No s’ha trobat la pàgina',
+    text: 'La pàgina que busqueu no existeix o ha canviat d’adreça.',
+    back: 'Torna a la pàgina principal',
+  },
+}

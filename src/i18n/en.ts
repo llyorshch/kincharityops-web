@@ -1,0 +1,141 @@
+import type { Dictionary } from './types'
+
+export const en: Dictionary = {
+  lang: 'en',
+  ogLocale: 'en_GB',
+  meta: {
+    title: 'Kin Charity Ops: open-source management for family associations',
+    description:
+      'Contacts, members and families, membership fees, assistance records and reports in one secure, multilingual app. Open source, GDPR-minded, with your association’s own branding.',
+  },
+  skip: 'Skip to content',
+  nav: {
+    features: 'Features',
+    video: 'Video',
+    screens: 'Screenshots',
+    privacy: 'Privacy',
+    openSource: 'Open source',
+    faq: 'FAQ',
+    demo: 'Try the demo',
+  },
+  langLabel: 'Language',
+  hero: {
+    eyebrow: 'Open source · Built for family associations',
+    title: 'The day-to-day work of your association, in one place',
+    lead: 'Kin Charity Ops helps non-profits that support families keep track of who asked for help, who their members are, who is up to date with the fee and what the team has done for each family. Without spreadsheets scattered across computers.',
+    ctaDemo: 'Try the live demo',
+    ctaVideo: 'Watch the 2-minute tour',
+    note: 'The demo uses fictitious data and is reset every night.',
+  },
+  video: {
+    title: 'A two-minute tour',
+    text: 'From the first contact with a family to the annual report: see how the app fits into the daily work of an association.',
+    caption: 'Kin Charity Ops introduction (Spanish interface and captions, 1:54, no audio).',
+    fallback: 'Your browser cannot play this video. You can download it instead:',
+  },
+  audience: {
+    title: 'Made for small teams doing important work',
+    text: 'Family associations, family support groups, parents’ associations and other non-profits that care for families share the same needs:',
+    points: [
+      'Answer every family that gets in touch and know who is waiting for a reply.',
+      'Keep member families, their children and their fees up to date.',
+      'Record the help given, refer families to other services and prove the impact in reports.',
+      'Protect very sensitive information and comply with data protection law.',
+    ],
+  },
+  features: {
+    title: 'Everything the team needs, nothing it does not',
+    lead: 'Designed with the staff of a real association, for people who are not IT specialists.',
+    items: [
+      { title: 'Contacts and requests', text: 'Families who ask for information or want to join, with follow-up status, channel and a one-click conversion into a member.' },
+      { title: 'Members and families', text: 'Each member family with its status, its people (children by year of birth), special zones and the consents it has given.' },
+      { title: 'Membership fees', text: 'Payments and renewals, who is up to date and who is overdue, fee exemptions and reminders by e-mail. Only people with the accounting permission can change them.' },
+      { title: 'Assistance records', text: 'Every action for a family, member or not, with tags, channel and referrals to other organisations.' },
+      { title: 'Knowledge base', text: 'Partner organisations, public services and useful contacts, searchable by type and area.' },
+      { title: 'Reports', text: 'Figures for the annual report, audits and grant applications, with charts and CSV export. Never with personal data.' },
+      { title: 'Duplicate detection', text: 'Warns when a family is registered twice (same ID, e-mail, phone or a very similar name) and merges the records safely.' },
+      { title: 'Three languages', text: 'English, Spanish and Valencian. Each person chooses theirs; catalogues and e-mails are translated too.' },
+      { title: 'Your own brand', text: 'Each association has its own instance with its name, logo and colours. Only a discreet “Powered by Kin Charity Ops” in the footer.' },
+    ],
+  },
+  screens: {
+    title: 'A look inside',
+    lead: 'Screenshots of the public demo. All names and data are fictitious.',
+    items: [
+      { key: 'dashboard', title: 'Dashboard', text: 'What needs attention today, area by area.', alt: 'Dashboard with counters for contacts, members, fees, assistance records and the knowledge base' },
+      { key: 'fees', title: 'Membership fees', text: 'Who is up to date, who needs a reminder, and income per month.', alt: 'Membership fees page with status counters, an income chart and the list of members' },
+      { key: 'reports', title: 'Reports', text: 'Activity figures ready for the annual report and grant applications.', alt: 'Reports page with assistance records per month and breakdowns by tag and information provided' },
+      { key: 'duplicates', title: 'Possible duplicates', text: 'Families registered twice, ready to merge or dismiss.', alt: 'Possible duplicates page comparing pairs of member records side by side' },
+    ],
+  },
+  privacy: {
+    title: 'Privacy by design',
+    lead: 'Associations that support families handle very sensitive information. Kin Charity Ops was built with the EU General Data Protection Regulation in mind from day one.',
+    items: [
+      { title: 'Access levels enforced by the database', text: 'General, restricted and administrator levels, plus an accounting permission. Rules are applied by PostgreSQL row-level security, not just hidden in the screen.' },
+      { title: 'Sensitive data kept apart', text: 'ID numbers, care needs and confidential notes live in separate tables that only the restricted level can read.' },
+      { title: 'Full audit log', text: 'Every change is recorded with who made it and when, and is redacted when a person’s data is erased.' },
+      { title: 'Data subject rights', text: 'Export all of a person’s data, erase it, and keep a register of requests with their one-month deadline.' },
+      { title: 'Retention policy', text: 'Configurable periods to delete old contacts and anonymise former members, keeping payments for accounting.' },
+      { title: 'Approved sign-ups only', text: 'New accounts see nothing until an administrator approves them. Sign in with e-mail, Google or Microsoft, limited to your domains if you wish.' },
+    ],
+  },
+  how: {
+    title: 'How it works',
+    lead: 'One instance per association: the same open-source code, a separate database and the association’s own branding.',
+    steps: [
+      { title: 'Your own instance', text: 'Each association gets its own database and its own web address. No data is shared between associations.' },
+      { title: 'Hosted where you decide', text: 'Supabase Cloud in an EU region plus any static web host (such as Cloudflare Pages), or entirely on your own servers with self-hosted Supabase.' },
+      { title: 'Set up for your way of working', text: 'Tags, regions, special zones, referral bodies, fee amount and period, privacy notice and retention periods are all configurable.' },
+    ],
+    costTitle: 'Low running costs',
+    costText: 'The web app is a static site and can be hosted for free. The database runs on Supabase: about €22 a month on its Pro plan for a production instance with up to 10 people working at once, or free on your own server.',
+  },
+  openSource: {
+    title: 'Open source, for good',
+    text: 'Kin Charity Ops is free software under the GNU Affero General Public License v3. You can use it, study it, adapt it and share it. Improvements made for one association can help all of them.',
+    ctaCode: 'View the code on GitHub',
+    ctaIssues: 'Suggest an improvement',
+    license: 'Licensed under AGPL-3.0',
+  },
+  roadmap: {
+    title: 'Coming next',
+    lead: 'The app is in active development. Next on the list:',
+    items: [
+      'Digital member card for Google Wallet and Apple Wallet.',
+      'Public web form for families to ask for information or join.',
+      'Importer for existing spreadsheets, with duplicate detection.',
+      'More automated tests and a mobile-friendly review.',
+    ],
+  },
+  faq: {
+    title: 'Frequently asked questions',
+    items: [
+      { q: 'Is it free?', a: 'The software is free and open source. The only costs are those of the hosting you choose; with Supabase Cloud, about €22 a month for a production instance.' },
+      { q: 'Where is the data stored?', a: 'In the database of your own instance. With Supabase Cloud you choose an EU region; the providers are US companies, so your legal team should review their data processing agreements. You can also host everything yourself.' },
+      { q: 'Do we need an IT department?', a: 'No for daily use: the app is designed for association staff and includes a guided tour. Setting up an instance needs someone with basic technical knowledge, once.' },
+      { q: 'Can we try it with our real data?', a: 'Not in the public demo: it is shared, uses only fictitious data and is reset every night. To work with real data, set up your own instance and review the data protection steps first.' },
+      { q: 'Can it be adapted to our association?', a: 'Yes. Branding, catalogues and settings are configurable without touching the code, and the code itself is open to changes and contributions.' },
+    ],
+  },
+  final: {
+    title: 'Try it now',
+    text: 'Explore the demo with fictitious data. Sign in as administrator:',
+    ctaDemo: 'Open the demo',
+    credentials: 'Demo access',
+    user: 'User',
+    password: 'Password',
+  },
+  footer: {
+    tagline: 'Open-source management for family-oriented non-profit associations.',
+    code: 'Source code',
+    demo: 'Demo',
+    license: 'AGPL-3.0 licence',
+    data: 'This website uses no cookies and no tracking.',
+  },
+  notFound: {
+    title: 'Page not found',
+    text: 'The page you are looking for does not exist or has moved.',
+    back: 'Back to the home page',
+  },
+}

@@ -1,0 +1,230 @@
+---
+import { Image, Picture } from 'astro:assets'
+import Icon, { type IconName } from './Icon.astro'
+import Header from './Header.astro'
+import Footer from './Footer.astro'
+import { DEMO_USER, LINKS, type Dictionary, type Locale } from '../i18n'
+import logo from '../assets/logo.png'
+
+interface Props {
+  t: Dictionary
+  locale: Locale
+}
+const { t, locale } = Astro.props
+
+const screens = import.meta.glob<{ default: ImageMetadata }>('../assets/screens/*.png', { eager: true })
+const shot = (key: string) => screens[`../assets/screens/${locale}-${key}.png`]!.default
+
+const featureIcons: IconName[] = ['inbox', 'users', 'coins', 'clipboard', 'book', 'chart', 'copy', 'globe', 'palette']
+const privacyIcons: IconName[] = ['shield', 'lock', 'list', 'userCheck', 'clock', 'key']
+const howIcons: IconName[] = ['building', 'server', 'sliders']
+---
+
+<Header t={t} locale={locale} />
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">{t.hero.eyebrow}</p>
+        <h1>{t.hero.title}</h1>
+        <p class="lead">{t.hero.lead}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href={LINKS.demo} rel="noopener">
+            {t.hero.ctaDemo}
+            <Icon name="arrow" size={18} />
+          </a>
+          <a class="btn btn-ghost" href="#video">
+            <Icon name="play" size={16} />
+            {t.hero.ctaVideo}
+          </a>
+        </div>
+        <p class="note">{t.hero.note}</p>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="browser">
+          <div class="browser-bar"><span></span><span></span><span></span></div>
+          <Picture src={shot('dashboard')} formats={['avif', 'webp']} widths={[680, 1020, 1360]} sizes="(min-width: 960px) 560px, 92vw" alt="" loading="eager" fetchpriority="high" />
+        </div>
+        <div class="browser browser-back">
+          <div class="browser-bar"><span></span><span></span><span></span></div>
+          <Picture src={shot('fees')} formats={['avif', 'webp']} widths={[680, 1020]} sizes="(min-width: 960px) 460px, 70vw" alt="" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="audience">
+    <div class="wrap narrow">
+      <h2>{t.audience.title}</h2>
+      <p>{t.audience.text}</p>
+      <ul class="checks">
+        {t.audience.points.map((p) => <li>{p}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section id="video" class="video-section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{t.video.title}</h2>
+        <p>{t.video.text}</p>
+      </div>
+      <figure class="video">
+        <video controls preload="none" poster={LINKS.poster} playsinline width="1440" height="900">
+          <source src={LINKS.video} type="video/mp4" />
+          <p>{t.video.fallback} <a href={LINKS.video}>kincharityops-intro.mp4</a></p>
+        </video>
+        <figcaption>{t.video.caption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{t.features.title}</h2>
+        <p>{t.features.lead}</p>
+      </div>
+      <ul class="cards">
+        {
+          t.features.items.map((f, i) => (
+            <li class="card">
+              <span class={`icon tone-${i % 3}`}>
+                <Icon name={featureIcons[i]!} />
+              </span>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section id="screens" class="screens">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{t.screens.title}</h2>
+        <p>{t.screens.lead}</p>
+      </div>
+      <div class="gallery">
+        {
+          t.screens.items.map((s) => (
+            <figure class="shot">
+              <a href={shot(s.key).src} class="shot-link">
+                <Picture src={shot(s.key)} formats={['avif', 'webp']} widths={[560, 840, 1360]} sizes="(min-width: 960px) 560px, 92vw" alt={s.alt} />
+              </a>
+              <figcaption>
+                <strong>{s.title}.</strong> {s.text}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy" class="privacy">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{t.privacy.title}</h2>
+        <p>{t.privacy.lead}</p>
+      </div>
+      <ul class="cards cards-dark">
+        {
+          t.privacy.items.map((f, i) => (
+            <li class="card">
+              <span class="icon">
+                <Icon name={privacyIcons[i]!} />
+              </span>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{t.how.title}</h2>
+        <p>{t.how.lead}</p>
+      </div>
+      <ol class="steps">
+        {
+          t.how.steps.map((s, i) => (
+            <li>
+              <span class="step-icon">
+                <Icon name={howIcons[i]!} />
+              </span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <aside class="cost">
+        <h3>{t.how.costTitle}</h3>
+        <p>{t.how.costText}</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="open-source" class="oss">
+    <div class="wrap oss-grid">
+      <div>
+        <h2>{t.openSource.title}</h2>
+        <p>{t.openSource.text}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href={LINKS.repo} rel="noopener">
+            <Icon name="github" size={18} />
+            {t.openSource.ctaCode}
+          </a>
+          <a class="btn btn-ghost" href={LINKS.issues} rel="noopener">{t.openSource.ctaIssues}</a>
+        </div>
+      </div>
+      <div class="roadmap">
+        <h3>{t.roadmap.title}</h3>
+        <p>{t.roadmap.lead}</p>
+        <ul>
+          {t.roadmap.items.map((r) => <li>{r}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="wrap narrow">
+      <h2>{t.faq.title}</h2>
+      {
+        t.faq.items.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap final-box">
+      <Image src={logo} alt="Kin Charity Ops" width={320} class="final-logo" />
+      <h2>{t.final.title}</h2>
+      <p>{t.final.text}</p>
+      <dl class="creds" aria-label={t.final.credentials}>
+        <div><dt>{t.final.user}</dt><dd><code>{DEMO_USER.email}</code></dd></div>
+        <div><dt>{t.final.password}</dt><dd><code>{DEMO_USER.password}</code></dd></div>
+      </dl>
+      <a class="btn btn-primary btn-lg" href={LINKS.demo} rel="noopener">
+        {t.final.ctaDemo}
+        <Icon name="arrow" size={18} />
+      </a>
+    </div>
+  </section>
+</main>
+
+<Footer t={t} />

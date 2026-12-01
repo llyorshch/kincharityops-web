@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets'
+import { LINKS, type Dictionary } from '../i18n'
+import mark from '../assets/mark.png'
+
+interface Props {
+  t: Dictionary
+}
+const { t } = Astro.props
+const year = new Date().getFullYear()
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div class="footer-brand">
+      <Image src={mark} alt="" width={32} height={32} />
+      <div>
+        <strong>Kin Charity Ops</strong>
+        <p>{t.footer.tagline}</p>
+      </div>
+    </div>
+    <ul class="footer-links">
+      <li><a href={LINKS.repo} rel="noopener">{t.footer.code}</a></li>
+      <li><a href={LINKS.demo} rel="noopener">{t.footer.demo}</a></li>
+      <li><a href={LINKS.license} rel="noopener">{t.footer.license}</a></li>
+    </ul>
+  </div>
+  <div class="wrap footer-legal">
+    <p>© {year} Kin Charity Ops · {t.footer.data}</p>
+  </div>
+</footer>
